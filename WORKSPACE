@@ -38,6 +38,9 @@ http_archive(
     sha256 = ENVOY_SHA256,
     strip_prefix = ENVOY_REPO + "-" + ENVOY_SHA,
     url = "https://github.com/" + ENVOY_ORG + "/" + ENVOY_REPO + "/archive/" + ENVOY_SHA + ".tar.gz",
+    # Fork-local Envoy changes (rlqs reporting interval 1s). Applied on top of ENVOY_SHA.
+    patch_args = ["-p1"],
+    patches = ["//:patches/envoy-rlqs-reporting-interval.patch"],
 )
 
 load("@envoy//bazel:api_binding.bzl", "envoy_api_binding")
